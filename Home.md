@@ -5,5 +5,5 @@ Here you will learn how to get started with the project from the very beginning!
 + [Deploy Ubuntu 14.04](http://releases.ubuntu.com/14.04/)
 + [Install ROS Indigo](http://wiki.ros.org/indigo/Installation/Ubuntu)
 + [Get used to IDEs](https://github.com/cognifli/cognifli/wiki/IDEs)
-+ [Install OpenCV 3.0.0](https://github.com/cognifli/cognifli/wiki/Install-OpenCV-3.0.0-beta)
++ [Install custom OpenCV](https://github.com/cognifli/cognifli/wiki/Install-OpenCV)
 + [Known issues](https://github.com/cognifli/cognifli/wiki/Known-Issues) 
