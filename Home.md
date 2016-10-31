@@ -6,4 +6,6 @@ Here you will learn how to get started with the project from the very beginning!
 + [Install ROS Indigo](http://wiki.ros.org/indigo/Installation/Ubuntu)
 + [Get used to IDEs](https://github.com/cognifli/cognifli/wiki/IDEs)
 + [Install custom OpenCV](https://github.com/cognifli/cognifli/wiki/Install-OpenCV)
++ [Get used to IDEs](https://github.com/cognifli/cognifli/wiki/Software Manuals)
++ [Get used to IDEs](https://github.com/cognifli/cognifli/wiki/Hardware Manuals)
 + [Known issues](https://github.com/cognifli/cognifli/wiki/Known-Issues) 
