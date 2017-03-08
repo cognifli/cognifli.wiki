@@ -7,6 +7,7 @@ There is also an Adreno 330 GPU, but I have found no libraries that make this ac
 
 ## Programming with Snapdragon Flight<sup>TM<sup>
 This section explains programming strictly with the Snapdragon Flight<sup>TM</sup>.
+
 The first step to programming with Snapdragon Flight<sup>TM<sup> is understanding how the two different processors interact with each other.
 
 ### Setting up development tools
