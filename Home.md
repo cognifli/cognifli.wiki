@@ -8,4 +8,5 @@ Here you will learn how to get started with the project from the very beginning!
 + [Install custom OpenCV](https://github.com/cognifli/cognifli/wiki/Install-OpenCV)
 + [Software Manuals](https://github.com/cognifli/cognifli/wiki/Software-Manuals)
 + [Hardware Manuals](https://github.com/cognifli/cognifli/wiki/Hardware-Manuals)
+    + [Get started with Snapdragon!](https://github.com/cognifli/cognifli/wiki/Get-started-with-Snapdragon-Flight!)
 + [Known issues](https://github.com/cognifli/cognifli/wiki/Known-Issues) 
