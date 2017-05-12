@@ -183,9 +183,9 @@
   ```
 
 7. Read more:
-  Snap overview: [link](http://ardupilot.org/copter/docs/common-qualcomm-snapdragon-flight-kit.html)
-  Cameras: [link](https://github.com/PX4/snap_cam)
-  PX4 and ROS: [link](https://dev.px4.io/en/simulation/ros_interface.html)
-  Localization: [link](https://github.com/ATLFlight/ros-examples)
+  - Snap overview: [link](http://ardupilot.org/copter/docs/common-qualcomm-snapdragon-flight-kit.html)
+  - Cameras: [link](https://github.com/PX4/snap_cam)
+  - PX4 and ROS: [link](https://dev.px4.io/en/simulation/ros_interface.html)
+  - Localization: [link](https://github.com/ATLFlight/ros-examples)
 
 
