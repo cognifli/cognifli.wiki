@@ -106,11 +106,28 @@
 
         **NOTE!** For some reason ROS refuses to properly communicate with host through the station mode, use AP instead! Station mode is useful if you need Internet access on the platform.
 
-3. Move some files to the platform
-        <TBA>
+3. Move some files to the platform. Go to the 'snapdragon_setup' folder, then execute (with platform connected via usb):
+    ```
+    adb push ./PX4/px4.config /usr/share/data/adsp/px4.config
+    adb push ./PX4/mainapp.config /root/mainapp.config
+    adb push ./PX4/px4 /root
+    adb push ./PX4/libpx4.so /usr/share/data/adsp
+    adb push ./PX4/libpx4muorb_skel.so /usr/share/data/adsp
+    adb push ./opencv3_20160222-1_armhf.deb /root
+    adb push ./camera.h /usr/include
+    adb push ./camera_parameters.h /usr/include
+    adb push ./mv0.8.deb /root
+    adb push ./snapdragon-flight-license.bin /usr/lib/
+    adb shell sync
+
+    adb shell
+    dpkg -i ./mv0.8.deb
+    dpkg -i ./opencv3_20160222-1_armhf.deb
+    ```
 
 4. Install the software on the platform
     1. Make sure to switch to the station mode and install ROS for snapdragon flight: [link](https://github.com/ATLFlight/ATLFlightDocs/blob/master/SnapdragonROSInstallation.md)
+        - Also, install additional packages: `sudo apt-get install libeigen3-dev sip-dev libyaml-cpp-dev libboost-dev cmake ros-indigo-mavlink ros-indigo-tf ros-indigo-orocos-toolchain ros-indigo-angles ros-indigo-tf2 ros-indigo-tf2-ros`
 
     2. Download our catkin workspace:
         ```
@@ -132,36 +149,52 @@
 
 5. Run the software
     - Motor control
-    - Make sure px4 is running (`./px4 mainapp.config` or through autorun)
-    - In a separate window:
+        - Make sure px4 is running (`./px4 mainapp.config` or through autorun)
+        - In a separate window:
+            ```
+            roslaunch mavros px4.launch fcu_url:="udp://:14550@192.168.1.1:14556"
+            ```
+            You should see something like this in the end of the output. If you don't, something is wrong with your ip or port:
+            ```
+            [ WARN] [5117.660738345]: TM: Clock skew detected (-4893.277222308 s). Hard syncing clocks.
+            [ INFO] [5118.277715740]: CON: Got HEARTBEAT, connected. FCU: PX4
+            [ INFO] [5118.294045062]: RC_CHANNELS message detected!
+            [ INFO] [5118.296279802]: IMU: High resolution IMU detected!
+            [ INFO] [5119.289135323]: VER: 1.1: Capabilities 0x00000000000024ef
+            [ INFO] [5119.290862667]: VER: 1.1: Flight software:     000000ff (7a23a043fbdfa880)
+            [ INFO] [5119.291693604]: VER: 1.1: Middleware software: 000000ff (7a23a043fbdfa880)
+            [ INFO] [5119.292522146]: VER: 1.1: OS software:         000000ff (0000000000000000)
+            [ INFO] [5119.293103396]: VER: 1.1: Board hardware:      00000001
+            [ INFO] [5119.294391833]: VER: 1.1: VID/PID: 0000:0000
+            [ INFO] [5119.295084593]: VER: 1.1: UID: 0000000100000002
+            [ INFO] [5119.295712510]: VER: 1.1: Capabilities 0x00000000000024ef
+            [ INFO] [5119.296223395]: VER: 1.1: Flight software:     000000ff (7a23a043fbdfa880)
+            [ INFO] [5119.296868239]: VER: 1.1: Middleware software: 000000ff (7a23a043fbdfa880)
+            [ INFO] [5119.297530688]: VER: 1.1: OS software:         000000ff (0000000000000000)
+            [ INFO] [5119.298221208]: VER: 1.1: Board hardware:      00000001
+            [ INFO] [5119.298689490]: VER: 1.1: VID/PID: 0000:0000
+            [ INFO] [5119.299195531]: VER: 1.1: UID: 0000000100000002
+            [ INFO] [5133.279507089]: WP: mission received
+            [ INFO] [5133.280639589]: WP: seems GCS requesting mission
+            [ INFO] [5133.280740682]: WP: sheduling pull after GCS is done
+            ```
+        - On a configured host, run `rostopic list`. You will see a lot of `/mavros/...` topics. For more information on Mavros, see [this](http://wiki.ros.org/mavros).
+
+        - Now run the demo code. (You need to have cognifli repo set up on host):
+            ```
+            rosrun snapflight snapflight
+            ```
+
+    - Localization:
+        In a separate windows (if you did not put it on autorun):
         ```
-        roslaunch mavros px4.launch fcu_url:="udp://:14550@192.168.1.1:14556"
+        imu_app -s 2
         ```
-        You should see something like this in the end of the output. If you don't, something is wrong with your ip or port:
+        And
         ```
-        [ WARN] [5117.660738345]: TM: Clock skew detected (-4893.277222308 s). Hard syncing clocks.
-        [ INFO] [5118.277715740]: CON: Got HEARTBEAT, connected. FCU: PX4
-        [ INFO] [5118.294045062]: RC_CHANNELS message detected!
-        [ INFO] [5118.296279802]: IMU: High resolution IMU detected!
-        [ INFO] [5119.289135323]: VER: 1.1: Capabilities 0x00000000000024ef
-        [ INFO] [5119.290862667]: VER: 1.1: Flight software:     000000ff (7a23a043fbdfa880)
-        [ INFO] [5119.291693604]: VER: 1.1: Middleware software: 000000ff (7a23a043fbdfa880)
-        [ INFO] [5119.292522146]: VER: 1.1: OS software:         000000ff (0000000000000000)
-        [ INFO] [5119.293103396]: VER: 1.1: Board hardware:      00000001
-        [ INFO] [5119.294391833]: VER: 1.1: VID/PID: 0000:0000
-        [ INFO] [5119.295084593]: VER: 1.1: UID: 0000000100000002
-        [ INFO] [5119.295712510]: VER: 1.1: Capabilities 0x00000000000024ef
-        [ INFO] [5119.296223395]: VER: 1.1: Flight software:     000000ff (7a23a043fbdfa880)
-        [ INFO] [5119.296868239]: VER: 1.1: Middleware software: 000000ff (7a23a043fbdfa880)
-        [ INFO] [5119.297530688]: VER: 1.1: OS software:         000000ff (0000000000000000)
-        [ INFO] [5119.298221208]: VER: 1.1: Board hardware:      00000001
-        [ INFO] [5119.298689490]: VER: 1.1: VID/PID: 0000:0000
-        [ INFO] [5119.299195531]: VER: 1.1: UID: 0000000100000002
-        [ INFO] [5133.279507089]: WP: mission received
-        [ INFO] [5133.280639589]: WP: seems GCS requesting mission
-        [ INFO] [5133.280740682]: WP: sheduling pull after GCS is done
+        rosrun snap_ros_examples snap_vislam_node
         ```
-    - On a configured host, run `rostopic list`. You will see a lot of `/mavros/...` topics. For more information on Mavros, see [this](http://wiki.ros.org/mavros).
+        Then on a host run rviz and visualize tf!
 
 
 6. Tips and tricks!
@@ -187,8 +220,9 @@
 
 7. Read more:
     - Snap overview: [link](http://ardupilot.org/copter/docs/common-qualcomm-snapdragon-flight-kit.html)
-    - Cameras: [link](https://github.com/PX4/snap_cam)
+    - Setting PX4: [link](https://github.com/ATLFlight/ATLFlightDocs/blob/master/PX4.md)
     - PX4 and ROS: [link](https://dev.px4.io/en/simulation/ros_interface.html)
+    - Cameras: [link](https://github.com/PX4/snap_cam)
     - Localization: [link](https://github.com/ATLFlight/ros-examples)
 
 
