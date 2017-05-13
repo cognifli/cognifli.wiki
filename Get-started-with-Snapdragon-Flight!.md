@@ -1,4 +1,4 @@
-## This manual is written for Ubuntu 16.04 running on the host.
+## For this manual the host operating system is assumed to be Ubuntu 16.04
 
 1. Set up the host platform:
     1. [Install ROS](http://wiki.ros.org/kinetic/Installation/Ubuntu)
